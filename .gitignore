@@ -1,0 +1,14 @@
+# Reference & media files requested to be excluded from GitHub
+*.mp4
+*.webm
+*.mov
+*.avi
+Video_Analysis_Exact.txt
+Video_Analysis_Exact.docx
+video_analysis_exact*
+
+# System & OS junk
+.DS_Store
+Thumbs.db
+*.log
+node_modules/

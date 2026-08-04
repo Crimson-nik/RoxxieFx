@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vision FX - Real-Time Camera Gesture & Shader Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <h1>Vision<span class="highlight">FX</span></h1>
+      </div>
+      <div class="header-right">
+        <button class="record-btn" id="recordBtn" title="Start Recording">
+          <span class="rec-dot" id="recDot"></span>
+          <span id="recLabel">REC</span>
+        </button>
+        <div class="status-badge" id="statusBadge">
+          <span class="dot"></span>
+          <span id="statusText">Loading libraries…</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="viewport-section">
+      <div class="canvas-wrapper">
+        <video id="webcamVideo" autoplay playsinline muted></video>
+        <canvas id="outputCanvas"></canvas>
+        <canvas id="overlayCanvas"></canvas>
+
+        <div class="hud-overlay">
+          <div class="hud-card">
+            <span class="hud-label">ACTIVE EFFECT</span>
+            <span class="hud-value" id="currentEffectName">1. RGB Original</span>
+          </div>
+          <div class="hud-card">
+            <span class="hud-label">HANDS DETECTED</span>
+            <span class="hud-value highlight-text" id="detectedGesture">Waiting…</span>
+          </div>
+          <div class="hud-card">
+            <span class="hud-label">QUAD AREA</span>
+            <div class="meter-bar"><div class="meter-fill" id="pinchMeter" style="width: 0%;"></div></div>
+          </div>
+          <div class="hud-card">
+            <span class="hud-label">FINGER POINTS</span>
+            <span class="hud-value" id="fingerPointsInfo" style="font-size:11px; font-family: var(--font-mono);">--</span>
+          </div>
+        </div>
+
+
+      </div>
+    </main>
+
+    <footer class="control-panel">
+      <div class="effects-bar" id="effectsBar">
+        <button class="effect-btn active">1. RGB</button>
+        <button class="effect-btn">2. Sharp Contrast</button>
+        <button class="effect-btn">3. Noir</button>
+        <button class="effect-btn">4. Night Vision</button>
+        <button class="effect-btn">5. Sepia</button>
+        <button class="effect-btn">6. Cyberpunk</button>
+        <button class="effect-btn">7. RGB Glitch</button>
+        <button class="effect-btn">8. Posterize</button>
+        <button class="effect-btn">9. Emboss</button>
+        <button class="effect-btn">10. Thermal</button>
+      </div>
+      <div class="controls-row">
+        <label class="toggle-control">
+          <input type="checkbox" id="autoCycleToggle">
+          <span class="slider"></span>
+          <span>Auto-Cycle</span>
+        </label>
+        <label class="toggle-control">
+          <input type="checkbox" id="showLandmarksToggle" checked>
+          <span class="slider"></span>
+          <span>Show Finger Points</span>
+        </label>
+        <label class="toggle-control">
+          <input type="checkbox" id="showQuadOutline" checked>
+          <span class="slider"></span>
+          <span>Show Quad Outline</span>
+        </label>
+      </div>
+    </footer>
+  </div>
+
+  <!--
+    Strategy: Use @tensorflow-models/hand-pose-detection as the wrapper,
+    with runtime='mediapipe' backed by @mediapipe/hands for WASM landmark inference.
+    This is a DIFFERENT code path from raw "new Hands()" which failed before.
+  -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/hand-pose-detection@2.0.1"></script>
+  <script src="app.js"></script>
+</body>
+</html>
