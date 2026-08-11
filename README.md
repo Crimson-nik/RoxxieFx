@@ -3,7 +3,7 @@
 VisionFX is a dynamic, browser-based computer vision web application that tracks your fingers in real-time to create a floating quadrilateral lens. Visual effects and shaders are rendered strictly **inside** the dynamic area covered by your 4 fingertips, leaving the surrounding camera background completely normal.
 
 ![VisionFX Tech Stack](https://img.shields.io/badge/Tech--Stack-HTML5%20%7C%20Canvas%20%7C%20TensorFlow.js%20%7C%20MediaPipe-cyan)
-![License](https://img.shields.io/badge/License-MIT-purple)
+
 
 ---
 
@@ -67,6 +67,3 @@ Simply open the project folder in VS Code and click **"Go Live"** using the Live
 
 ---
 
-## 📄 License
-
-This project is open-source and available under the [MIT License](LICENSE).
